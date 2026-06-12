@@ -1,0 +1,56 @@
+# MNIST configuration (paper Tables 3-4).
+dataset: CIFAR10
+in_channels: 3
+img_size: 32
+subset_size: 10000
+test_subset: 3000
+
+# Autoencoder (VAE) training
+ae_epochs: 20
+ae_batch_size: 128
+ae_lr: 0.001          # AdamW; paper lists 1e-2 but 1e-3 is far more stable for the VAE
+lambda_kl: 0.0001
+weight_decay: 0.0
+amp: true
+grad_clip: 5.0
+
+# Diffusion training
+diff_epochs: 20
+diff_batch_size: 128
+diff_lr: 0.0002
+diff_weight_decay: 0.0
+timesteps: 100
+schedule_kind: cosine
+schedule_scale: 1.0
+lambda_q: 0.1          # quantum alignment auxiliary weight
+mono_penalty: 0.0      # set >0 to enforce Prop 4.7 monotonicity (Appendix B.1)
+mono_mu: 0.05
+
+# Architecture
+model_scale: paper     # (64,128,256) -> latent map (256,4,4)=4096
+latent_dim: 4096
+denoiser_width: 512
+denoiser_depth: 4
+time_embed_dim: 128
+spectral_norm: false
+
+# Quantum regularizer (Table 4)
+mode: quantum          # quantum | noiseless | gauss | bottleneck_clean | identity
+n_qubits: 6
+depth: 6
+gamma: 0.05
+noise_type: bit_flip   # CIFAR best per Table 2
+noise_placement: per_layer
+embedding: amplitude
+
+# EMA + evaluation
+use_ema: true
+ema_decay: 0.999
+fid_samples: 5000      # set 50000 to match the standard protocol (jsTj-W3)
+fid_feature: 2048
+eval_batch_size: 256
+
+# System
+num_workers: 4
+seed: 42
+quiet: false

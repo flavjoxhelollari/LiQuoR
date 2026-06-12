@@ -1,0 +1,19 @@
+# LIQUOR (corrected) — core dependencies.
+# Pinned to the versions the rebuilt codebase was developed and tested against.
+# The original release pinned pennylane<0.40 and used qml.qinfo.quantum_fisher,
+# which was REMOVED in pennylane>=0.40; this codebase uses a hand-rolled readout
+# Fisher that works on modern PennyLane.
+
+torch>=2.2,<3.0
+torchvision>=0.17
+pennylane>=0.41,<0.46
+torchmetrics>=1.4
+torch-fidelity>=0.3        # standard Inception-FID backend
+scipy>=1.11
+numpy>=1.26
+scikit-learn>=1.3
+pyyaml>=6.0
+tqdm>=4.66
+
+# dev / testing
+pytest>=8.0
